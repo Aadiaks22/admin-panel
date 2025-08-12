@@ -1,0 +1,65 @@
+ <div class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+      <div class="card shadow" style="width: 400px;">
+        <div class="card-body p-4">
+          <div class="text-center mb-4">
+            <h3 class="card-title">Admin Panel Login</h3>
+            <p class="text-muted">Please sign in to your account</p>
+          </div>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input
+                type="email"
+                id="email"
+                class="form-control"
+                [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+                formControlName="email"
+                placeholder="Enter your email"
+              >
+              <div class="invalid-feedback" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+                <div *ngIf="loginForm.get('email')?.errors?.['required']">Email is required</div>
+                <div *ngIf="loginForm.get('email')?.errors?.['email']">Please enter a valid email</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                id="password"
+                class="form-control"
+                [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+                formControlName="password"
+                placeholder="Enter your password"
+              >
+              <div class="invalid-feedback" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+                <div *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</div>
+                <div *ngIf="loginForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters</div>
+              </div>
+            </div>
+
+            <div class="alert alert-danger" *ngIf="errorMessage">
+              {{ errorMessage }}
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary w-100"
+              [disabled]="loginForm.invalid || isLoading"
+            >
+              <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+              {{ isLoading ? 'Signing in...' : 'Sign In' }}
+            </button>
+          </form>
+
+          <div class="mt-4">
+            <small class="text-muted">
+              <strong>Test Credentials:</strong><br>
+              Super Admin: admin&#64;company.com / admin123<br>
+              Service Engineer: engineer&#64;company.com / engineer123
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
